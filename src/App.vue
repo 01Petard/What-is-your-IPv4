@@ -135,7 +135,7 @@ async function query(ip = '') {
     const timer = setTimeout(() => controller.abort(), 10000)
 
     try {
-      const endpoint = ip ? `${API_BASE}/${ip}` : API_BASE
+      const endpoint = ip ? `${API_BASE}?ip=${encodeURIComponent(ip)}` : API_BASE
       const response = await fetch(endpoint, { cache: 'no-store', signal: controller.signal })
       const raw = await response.text()
 
