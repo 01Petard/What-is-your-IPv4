@@ -5,7 +5,7 @@ const ipProxy = {
   '/api/ip': {
     target: 'https://ipwho.is',
     changeOrigin: true,
-    rewrite: (path) => path.replace(/^\/api\/ip/, '')
+    rewrite: (path) => path.replace(/^\/api\/ip/, '') || '/'
   }
 }
 

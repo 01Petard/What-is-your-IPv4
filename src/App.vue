@@ -132,8 +132,17 @@ async function query(ip = '') {
     const timer = setTimeout(() => controller.abort(), 10000)
 
     try {
-      const response = await fetch(`${API_BASE}/${ip}`, { cache: 'no-store', signal: controller.signal })
-      const data = await response.json()
+      const endpoint = ip ? `${API_BASE}/${ip}` : API_BASE
+      const response = await fetch(endpoint, { cache: 'no-store', signal: controller.signal })
+      const raw = await response.text()
+
+      let data
+      try {
+        data = JSON.parse(raw)
+      } catch {
+        throw new Error(`upstream returned HTTP ${response.status}`)
+      }
+
       if (!response.ok || data.success === false) {
         throw new Error(data?.message || `HTTP ${response.status}`)
       }
