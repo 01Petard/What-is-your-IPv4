@@ -25,6 +25,9 @@ const sections = computed(() => {
   const conn = data.connection ?? {}
   const tz = data.timezone ?? {}
   const borders = (data.borders ?? '').split(',').filter(Boolean)
+  const flagSrc = data.country_code
+    ? `https://flagcdn.com/${String(data.country_code).toLowerCase()}.svg`
+    : (flag.img ?? '')
 
   return [
     {
@@ -38,7 +41,7 @@ const sections = computed(() => {
       title: '02 // GEO',
       items: [
         { label: 'Continent', value: text(pair(data.continent, data.continent_code)) },
-        { label: 'Country', value: text(pair(data.country, data.country_code)), href: flag.img, image: flag.img },
+        { label: 'Country', value: text(pair(data.country, data.country_code)), href: flagSrc, image: flagSrc },
         { label: 'Region', value: text(pair(data.region, data.region_code)) },
         { label: 'City', value: text(data.city) },
         { label: 'Latitude', value: text(data.latitude) },
@@ -293,7 +296,7 @@ onBeforeUnmount(() => {
                 <span v-for="chip in item.chips" :key="chip" class="chip">{{ chip }}</span>
               </span>
               <template v-else>
-                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center"><img v-if="item.image" class="flag" :src="item.image" alt="" width="24" height="18" style="display:block;flex:none;margin-right:12px;object-fit:contain;background:#000;border:1px solid var(--green-dark)" /><span style="text-decoration:underline dotted;text-underline-offset:4px">{{ item.value }}</span></a>
+                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center"><img v-if="item.image" class="flag" :src="item.image" alt="" width="20" height="14" style="display:block;flex:none;margin-right:12px;object-fit:contain;background:#000;border:1px solid var(--green-dark)" /><span style="text-decoration:underline dotted;text-underline-offset:4px">{{ item.value }}</span></a>
                 <span v-else v-decrypt="item.value"></span>
               </template>
             </dd>
@@ -541,8 +544,8 @@ onBeforeUnmount(() => {
 }
 
 .flag {
-  width: 24px;
-  height: 18px;
+  width: 20px;
+  height: 14px;
   flex: none;
   margin-right: 12px;
   object-fit: contain;
