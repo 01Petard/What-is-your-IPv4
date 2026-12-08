@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/ip/:path*",
+      "destination": "https://ipwho.is/:path*"
+    }
+  ]
+}

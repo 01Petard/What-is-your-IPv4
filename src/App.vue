@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
-const API_BASE = import.meta.env.DEV ? '/api/ip' : 'https://ipwho.is'
+const API_BASE = '/api/ip'
 
 const info = ref(null)
 const target = ref('')
