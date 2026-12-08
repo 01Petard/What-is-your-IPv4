@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --green: #00ff41;
+  --green-dim: #00b32d;
+  --green-dark: #006b1a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  color: var(--green);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--green);
+  color: #000;
+}
