@@ -38,7 +38,7 @@ const sections = computed(() => {
       title: '02 // GEO',
       items: [
         { label: 'Continent', value: text(pair(data.continent, data.continent_code)) },
-        { label: 'Country', value: text(pair(data.country, data.country_code)) },
+        { label: 'Country', value: text(pair(data.country, data.country_code)), href: flag.img, image: flag.img },
         { label: 'Region', value: text(pair(data.region, data.region_code)) },
         { label: 'City', value: text(data.city) },
         { label: 'Latitude', value: text(data.latitude) },
@@ -56,13 +56,7 @@ const sections = computed(() => {
       ]
     },
     {
-      title: '04 // FLAG',
-      items: [
-        { label: 'Country', value: text(pair(data.country, data.country_code)), href: flag.img, image: flag.img, wide: true }
-      ]
-    },
-    {
-      title: '05 // CARRIER',
+      title: '04 // CARRIER',
       items: [
         { label: 'ASN', value: conn.asn ? `AS${conn.asn}` : '-' },
         { label: 'Domain', value: text(conn.domain) },
@@ -71,7 +65,7 @@ const sections = computed(() => {
       ]
     },
     {
-      title: '06 // CHRONO',
+      title: '05 // CHRONO',
       items: [
         { label: 'ID', value: text(tz.id) },
         { label: 'Abbr', value: text(tz.abbr) },
@@ -290,7 +284,7 @@ onBeforeUnmount(() => {
                 <span v-for="chip in item.chips" :key="chip" class="chip">{{ chip }}</span>
               </span>
               <template v-else>
-                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer"><img v-if="item.image" class="flag" :src="item.image" alt="" />{{ item.value }}</a>
+                <a v-if="item.href" :href="item.href" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center"><img v-if="item.image" class="flag" :src="item.image" alt="" width="24" height="18" style="display:block;flex:none;margin-right:12px;object-fit:contain;background:#000;border:1px solid var(--green-dark)" /><span style="text-decoration:underline dotted;text-underline-offset:4px">{{ item.value }}</span></a>
                 <span v-else v-decrypt="item.value"></span>
               </template>
             </dd>
@@ -334,7 +328,7 @@ onBeforeUnmount(() => {
 .panel {
   position: relative;
   z-index: 1;
-  width: min(900px, 100%);
+  width: min(1080px, 100%);
   padding: 36px 40px;
   background: rgba(0, 0, 0, 0.85);
   border: 1px solid var(--green-dim);
@@ -399,8 +393,14 @@ onBeforeUnmount(() => {
 }
 
 .value a {
+  display: inline-flex;
+  align-items: center;
   color: var(--green);
+}
+
+.value a span {
   text-decoration: underline dotted;
+  text-underline-offset: 4px;
 }
 
 .query,
@@ -532,10 +532,13 @@ onBeforeUnmount(() => {
 }
 
 .flag {
-  width: 20px;
-  margin-right: 8px;
+  width: 24px;
+  height: 18px;
+  flex: none;
+  margin-right: 12px;
+  object-fit: contain;
+  background: #000;
   border: 1px solid var(--green-dark);
-  vertical-align: middle;
 }
 
 .row--command {
